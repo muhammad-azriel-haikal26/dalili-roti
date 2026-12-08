@@ -1,0 +1,418 @@
+/* ============================================================
+   DESAIN KASIR — TOKO ROTI
+   Dimuat setelah bootstrap.min.css, jadi aturan di sini menang
+   untuk hal yang perlu beda dari tampilan default Bootstrap.
+   ============================================================ */
+
+:root {
+    --bg: #FBF8F3;
+    --surface: #FFFFFF;
+    --border: #E7DECF;
+    --text: #2B2320;
+    --text-muted: #7A6F63;
+    --accent: #B5652E;
+    --accent-dark: #8F4E22;
+    --nav-bg: #FFFFFF;
+    --nav-text: #2B2320;
+    --nav-text-muted: #6B5E54;
+    --success: #5B7553;
+    --success-bg: #EAF0E6;
+    --warning: #C9972B;
+    --warning-bg: #FBF1DC;
+    --danger: #AE4439;
+    --danger-bg: #FAEAE8;
+    --radius: 10px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+}
+
+.angka {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* ---------- Navbar ---------- */
+
+.nav-kasir {
+    background: #FFFFFF;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(43, 35, 32, 0.04);
+}
+
+.nav-kasir .toko-nama {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.2px;
+}
+
+.nav-kasir .info-shift {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 1px;
+}
+
+.nav-kasir .nav-link {
+    color: #4A3E38;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 14px;
+    margin-right: 6px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-kasir .nav-link:hover {
+    color: var(--accent);
+    background: #F8F3EA;
+}
+
+.nav-kasir .nav-link.aktif {
+    color: var(--accent);
+    background: #FFF8EE;
+    border-color: #F0DFCC;
+    font-weight: 700;
+}
+
+.nav-kasir .btn-logout {
+    background: #FFF5F5;
+    border: 1px solid #F8D7DA;
+    color: var(--danger);
+    font-weight: 600;
+    border-radius: var(--radius);
+    padding: 6px 16px;
+    font-size: 13px;
+    transition: all 0.15s ease;
+}
+
+.nav-kasir .btn-logout:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #FFFFFF;
+}
+
+/* ---------- Area konten ---------- */
+
+.konten-kasir {
+    padding: 28px 24px;
+}
+
+.konten-kasir h1,
+.konten-kasir h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.konten-kasir .subjudul {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Kartu & tabel ---------- */
+
+.kartu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+}
+
+.kartu h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.tabel-kasir {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabel-kasir th {
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabel-kasir td {
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+/* ---------- Tombol ---------- */
+
+.btn-roti {
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-roti:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+.btn-roti:disabled {
+    background: #D8CBBA;
+    color: #fff;
+    cursor: not-allowed;
+}
+
+.btn-roti-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.btn-roti-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+/* ---------- Status / badge ---------- */
+
+.status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.status-aman { background: var(--success-bg); color: var(--success); }
+.status-menipis { background: var(--warning-bg); color: var(--warning); }
+.status-habis { background: var(--danger-bg); color: var(--danger); }
+
+.teks-positif { color: var(--success); }
+.teks-negatif { color: var(--danger); }
+
+/* ============================================================
+   HALAMAN PEMESANAN — grid produk & panel keranjang
+   ============================================================ */
+
+.layout-pemesanan {
+    display: flex;
+    min-height: calc(100vh - 78px); /* tinggi navbar kira-kira */
+}
+
+.panel-produk {
+    flex: 1 1 68%;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.panel-produk h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 22px 0 12px 0;
+}
+
+.panel-produk h2:first-child {
+    margin-top: 0;
+}
+
+.kategori-pill-kasir {
+    display: inline-block;
+    padding: 7px 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: #4A3E38;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.kategori-pill-kasir:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #F8F3EA;
+}
+
+.kategori-pill-kasir.aktif {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(181, 101, 46, 0.25);
+}
+
+.grid-produk {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.produk-kartu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.produk-kartu:hover {
+    border-color: var(--accent);
+}
+
+.produk-kartu img {
+    width: 100%;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.produk-kartu .nama {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.produk-kartu .harga {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 2px 0 6px 0;
+}
+
+.produk-kartu.habis {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.produk-kartu.menipis {
+    border-color: var(--warning);
+}
+
+/* Panel keranjang — sticky di sisi kanan, satu-satunya area dengan
+   latar sedikit berbeda supaya mata langsung tahu "ini area transaksi" */
+.panel-keranjang {
+    flex: 0 0 32%;
+    max-width: 380px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 24px 20px;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 78px);
+    overflow-y: auto;
+}
+
+.panel-keranjang h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.baris-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.baris-item .nama-item {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.baris-item .sub-item {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.kontrol-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kontrol-qty button {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.kontrol-qty button:hover {
+    border-color: var(--accent);
+}
+
+.total-keranjang {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 16px 0;
+    margin-top: 4px;
+}
+
+.total-keranjang .label {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.total-keranjang .angka {
+    font-size: 20px;
+}
+
+.metode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.qr-bungkus {
+    text-align: center;
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--bg);
+    border-radius: var(--radius);
+}
+
+.qr-bungkus img {
+    width: 170px;
+    height: 170px;
+}
+
+.struk-area .baris-item {
+    border-bottom: none;
+    padding: 4px 0;
+}
+
+.struk-area hr {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 10px 0;
+}
